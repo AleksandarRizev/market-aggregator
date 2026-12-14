@@ -1,0 +1,148 @@
+.grid {
+  --row-h: 38px;
+  --visible-rows: 5;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 96px;
+  padding: 0 18px;
+  background: var(--c-bg);
+  transition: filter 0.15s;
+}
+
+.head:hover {
+  filter: brightness(0.98);
+}
+
+.icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--c-fg);
+  flex-shrink: 0;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.title strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.25;
+}
+
+.title small {
+  font-size: 13px;
+  color: var(--ink-2);
+  opacity: 0.8;
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--c-fg);
+}
+
+.subs {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  min-height: calc(var(--row-h) * var(--visible-rows) + 16px);
+}
+
+.subs a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: var(--row-h);
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.subs a:hover {
+  background: var(--bg);
+  color: var(--green-900);
+}
+
+.subName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count {
+  flex-shrink: 0;
+  color: var(--faint);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 44px;
+  margin-top: auto;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--green-700);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.footer:hover {
+  background: var(--bg);
+  color: var(--green-900);
+}
+
+.footer svg {
+  transition: transform 0.2s var(--ease);
+}
+
+.flipped {
+  transform: rotate(180deg);
+}

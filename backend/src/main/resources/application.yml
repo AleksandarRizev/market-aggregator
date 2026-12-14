@@ -1,0 +1,95 @@
+spring:
+  application:
+    name: pazarmk
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/marketaggregator}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+    hikari:
+      maximum-pool-size: 10
+      data-source-properties:
+        reWriteBatchedInserts: true
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          batch_size: 100
+          time_zone: UTC
+        order_inserts: true
+        order_updates: true
+        default_batch_fetch_size: 100
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+    session:
+      persistent: false
+
+logging:
+  level:
+    root: INFO
+    com.aleksandar.marketaggregator: INFO
+    org.hibernate.SQL: WARN
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    access-token-ttl: 15m
+    refresh-token-ttl: 30d
+    refresh-cookie-name: pazarmk_refresh
+    cookie-secure: ${COOKIE_SECURE:false}
+
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+  admin:
+    email: ${ADMIN_EMAIL:admin@pazar.mk}
+    password: ${ADMIN_PASSWORD:}
+
+  catalog:
+    min-markets: 2
+    match-threshold: 0.75
+
+  images:
+    enabled: ${IMAGES_ENABLED:true}
+    delay-ms: 1500
+    nightly-limit: 400
+
+  scraper:
+    enabled: ${SCRAPER_ENABLED:true}
+    cron: "0 0 2 * * *"
+    zone: Europe/Skopje
+    scrape-on-empty-database: ${SCRAPE_ON_EMPTY_DB:true}
+    user-agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
+    min-delay-ms: 300
+    max-delay-ms: 500
+    timeout-ms: 45000
+    retries: 2
+    zur:
+      base-url: https://ceni.zur.mk/
+      org: 21
+      page-size: 10000
+      max-pages: 40
+    vero:
+      base-url: https://pricelist.vero.com.mk/
+      store-code: 97
+      max-pages: 80
+    ramstore:
+      url: https://ramstore.com.mk/marketi/ramstore-ohrid/
+    kam:
+      base-url: https://kam.com.mk/
+      shop-id: 22

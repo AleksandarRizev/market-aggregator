@@ -1,0 +1,60 @@
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  max-width: 720px;
+  height: 58px;
+  padding: 0 12px 0 20px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.searchBox:focus-within {
+  border-color: var(--green-600);
+  box-shadow: var(--shadow-focus);
+}
+
+.icon {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 17px;
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.clear:hover {
+  background: var(--bg-2);
+}
+
+.tip {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.input:focus-visible {
+  box-shadow: none;
+  border-radius: 0;
+}

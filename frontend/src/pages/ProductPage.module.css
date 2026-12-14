@@ -1,0 +1,225 @@
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.topBar > nav {
+  margin-bottom: 0;
+  min-width: 0;
+}
+
+.topBar > button {
+  flex-shrink: 0;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 48px;
+  margin-top: 8px;
+  align-items: start;
+}
+
+.media {
+  position: relative;
+  padding: 14px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  position: sticky;
+  top: calc(var(--header-h) + 20px);
+}
+
+.discount {
+  position: absolute;
+  top: 28px;
+  left: 28px;
+  height: 28px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.name {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meta strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.priceCard {
+  margin-top: 14px;
+  padding: 24px;
+  border-radius: var(--r-xl);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+}
+
+.priceMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+}
+
+.priceLabel {
+  width: 100%;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.priceValue {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.priceValue strong {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--green-900);
+}
+
+.priceValue span {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.priceWhere {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.saving {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.saving div {
+  display: flex;
+  flex-direction: column;
+}
+
+.saving strong {
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-size: 16px;
+}
+
+.saving span {
+  font-size: 13px;
+  color: var(--green-700);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.actions :global(.btn):first-child {
+  flex: 1;
+  min-width: 200px;
+}
+
+.favActive {
+  color: #e0445a !important;
+  border-color: #f3b3bd !important;
+  background: #fff5f6 !important;
+}
+
+.favActive svg {
+  fill: currentColor;
+}
+
+.updated {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.description {
+  margin-top: 12px;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .media {
+    position: relative;
+    top: 0;
+    width: 100%;
+    max-width: 300px;
+    padding: 10px;
+  }
+
+  .discount {
+    top: 18px;
+    left: 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .priceValue strong {
+    font-size: 42px;
+  }
+
+  .priceCard {
+    padding: 18px;
+  }
+
+  .actions :global(.btn) {
+    flex: 1;
+  }
+}

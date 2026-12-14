@@ -1,0 +1,106 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.track {
+  position: relative;
+  height: 24px;
+  margin: 0 9px;
+}
+
+.track::before {
+  content: '';
+  position: absolute;
+  left: -9px;
+  right: -9px;
+  top: 10px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.range {
+  position: absolute;
+  top: 10px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--green-700);
+}
+
+.track input[type='range'] {
+  position: absolute;
+  left: -9px;
+  width: calc(100% + 18px);
+  top: 0;
+  height: 24px;
+  margin: 0;
+  background: none;
+  pointer-events: none;
+  appearance: none;
+}
+
+.track input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: all;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--green-800);
+  box-shadow: var(--shadow-sm);
+  cursor: grab;
+  transition: transform 0.15s;
+}
+
+.track input[type='range']::-moz-range-thumb {
+  pointer-events: all;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid var(--green-800);
+  cursor: grab;
+}
+
+.track input[type='range']:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+  cursor: grabbing;
+}
+
+.track input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow: var(--shadow-focus);
+}
+
+.inputs {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.inputs label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.inputs input {
+  height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.dash {
+  padding-bottom: 9px;
+  color: var(--faint);
+}
+
+.hint {
+  font-size: 12.5px;
+  color: var(--muted);
+}

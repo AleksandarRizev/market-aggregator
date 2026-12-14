@@ -1,0 +1,82 @@
+.frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+.loading {
+  background: linear-gradient(90deg, #efede6 0%, #f7f6f1 40%, #efede6 80%);
+  background-size: 300% 100%;
+  animation: image-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes image-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #fff;
+  padding: 8%;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.imgLoaded {
+  opacity: 1;
+}
+
+.placeholder {
+  background: var(--ph-bg);
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.letter {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 92px;
+  opacity: 0.88;
+}
+
+.icon {
+  position: absolute;
+  left: 10%;
+  bottom: 10%;
+  width: 18%;
+  height: 18%;
+  color: var(--ph-fg);
+  opacity: 0.55;
+}
+
+.sm {
+  border-radius: var(--r-sm);
+}
+
+.sm .letter {
+  font-size: 100px;
+}
+
+.sm .icon {
+  display: none;
+}
+
+.lg {
+  border-radius: var(--r-lg);
+}

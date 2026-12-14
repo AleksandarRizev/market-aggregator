@@ -1,0 +1,40 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mark {
+  flex-shrink: 0;
+  transition: transform 0.4s var(--ease);
+}
+
+.logo:hover .mark {
+  transform: rotate(-8deg) scale(1.03);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  color: var(--green-900);
+}
+
+.mk {
+  color: var(--amber-600);
+  margin-left: 1px;
+}
+
+.inverted .word {
+  color: #fff;
+}
+
+.inverted .mk {
+  color: var(--amber-400);
+}
+
+.inverted {
+  --logo-bg: rgba(255, 255, 255, 0.1);
+}

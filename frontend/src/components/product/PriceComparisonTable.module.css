@@ -1,0 +1,261 @@
+.wrap {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 8px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 640px;
+}
+
+.table th {
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+  font-size: 14px;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .num {
+  text-align: right;
+}
+
+.cheapest td {
+  background: var(--green-50);
+}
+
+.cheapest td:first-child {
+  border-radius: 14px 0 0 14px;
+  box-shadow: inset 3px 0 0 var(--green-600);
+}
+
+.cheapest td:last-child {
+  border-radius: 0 14px 14px 0;
+}
+
+.unavailable {
+  opacity: 0.55;
+}
+
+.market {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.marketText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.marketText strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+}
+
+.marketText > span {
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.best {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--green-700);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.priceCell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.price {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cheapest .price {
+  color: var(--green-800);
+}
+
+.promo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+.until {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  color: var(--amber-700);
+  font-weight: 600;
+}
+
+.table small {
+  color: var(--muted);
+  margin-left: 1px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.change {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.up {
+  color: var(--up);
+}
+
+.down {
+  color: var(--down);
+}
+
+.flat {
+  color: var(--faint);
+}
+
+.footnote {
+  padding: 10px 14px 6px;
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+@media (max-width: 640px) {
+  .table {
+    min-width: 0;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      'market market price'
+      'unit change availability';
+    align-items: center;
+    gap: 10px 12px;
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .table td:first-child {
+    grid-area: market;
+    min-width: 0;
+  }
+
+  .table td:nth-child(2) {
+    grid-area: price;
+  }
+
+  .unitCell {
+    grid-area: unit;
+    text-align: left !important;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .unitCell::before {
+    content: attr(data-label) ': ';
+    color: var(--faint);
+    font-size: 12px;
+  }
+
+  .changeCell {
+    grid-area: change;
+  }
+
+  .availabilityCell {
+    grid-area: availability;
+  }
+
+  .cheapest {
+    background: var(--green-50);
+    border-radius: 14px;
+    box-shadow: inset 3px 0 0 var(--green-600);
+  }
+
+  .cheapest td,
+  .cheapest td:first-child,
+  .cheapest td:last-child {
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .marketText > span {
+    max-width: none;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+}

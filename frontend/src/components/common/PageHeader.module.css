@@ -1,0 +1,69 @@
+.header {
+  margin-bottom: 28px;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.crumbs a:hover {
+  color: var(--green-800);
+  background: var(--green-50);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.crumb [aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  padding: 2px 4px;
+}
+
+.sep {
+  color: var(--faint);
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.titleWrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  font-size: clamp(28px, 3.4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.description {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 15.5px;
+  max-width: 680px;
+}

@@ -1,0 +1,153 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.head h3 {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.clear {
+  border: 0;
+  background: none;
+  color: var(--green-700);
+  font-weight: 650;
+  font-size: 13.5px;
+  padding: 4px 6px;
+  border-radius: 6px;
+}
+
+.clear:hover {
+  background: var(--green-50);
+}
+
+.group {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.group h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.markets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.marketRow {
+  padding: 6px 8px;
+  margin: 0 -8px;
+  border-radius: 10px;
+}
+
+.marketRow:hover {
+  background: var(--bg-2);
+}
+
+.marketName {
+  flex: 1;
+  font-weight: 600;
+}
+
+.marketCount {
+  font-size: 12px;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+.marketEmpty {
+  opacity: 0.5;
+}
+
+.toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggleIcon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--bg-2);
+  color: var(--ink-2);
+  flex-shrink: 0;
+}
+
+.toggleText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.toggleText small {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background 0.18s;
+  flex-shrink: 0;
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s var(--ease);
+}
+
+.toggle input:checked ~ .switch {
+  background: var(--green-700);
+}
+
+.toggle input:checked ~ .switch::after {
+  transform: translateX(16px);
+}
+
+.toggle input:focus-visible ~ .switch {
+  box-shadow: var(--shadow-focus);
+}
